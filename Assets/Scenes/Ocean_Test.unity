@@ -391,6 +391,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 689052641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &60745066 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6926493892978368124, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
+  m_PrefabInstance: {fileID: 449892380}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &114742767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1928,13 +1933,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6926493892978368124, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 449892384}
   m_SourcePrefab: {fileID: 100100000, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
 --- !u!4 &449892381 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 449037100439781284, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
   m_PrefabInstance: {fileID: 449892380}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &449892384
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60745066}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 110953413095685512, guid: 46549743779a6c74b99fd33ec51a41c7, type: 3}
 --- !u!1001 &479785963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5873,6 +5903,7 @@ GameObject:
   - component: {fileID: 1917840244}
   - component: {fileID: 1917840243}
   - component: {fileID: 1917840245}
+  - component: {fileID: 1917840246}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -6080,14 +6111,14 @@ MonoBehaviour:
   slotCount: 30
   logOperations: 1
   slots:
+  - item: {fileID: 11400000, guid: 510f188dcabc05240b6d25e84c65ce66, type: 2}
+    quantity: 1
   - item: {fileID: 0}
     quantity: 0
   - item: {fileID: 0}
     quantity: 0
-  - item: {fileID: 0}
-    quantity: 0
-  debugItem: {fileID: 11400000, guid: 3f3a5400d0338c64ea4240075d07e771, type: 2}
-  debugAmount: 3
+  debugItem: {fileID: 11400000, guid: 510f188dcabc05240b6d25e84c65ce66, type: 2}
+  debugAmount: 1
 --- !u!114 &1917840240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6224,12 +6255,27 @@ MonoBehaviour:
   playerCamera: {fileID: 606126149}
   raftBuilding: {fileID: 1967959452}
   foundationPrefab: {fileID: 6926493892978368124, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
+  hotbar: {fileID: 0}
   maxBuildDistance: 8
   buildLayer:
     serializedVersion: 2
     m_Bits: 4294967295
   validColor: {r: 0.2, g: 1, b: 0.3, a: 0.45}
   invalidColor: {r: 1, g: 0.15, b: 0.15, a: 0.45}
+--- !u!114 &1917840246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917840232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b74fe2727796a4bb1e3eb45f272fd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HammerToolAction
+  raftBuilding: {fileID: 1967959452}
+  removeDistance: 5
 --- !u!1 &1934398789
 GameObject:
   m_ObjectHideFlags: 0

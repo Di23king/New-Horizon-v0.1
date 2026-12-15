@@ -7,6 +7,7 @@ public class BuildingPreview : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private RaftBuilding raftBuilding;
     [SerializeField] private GameObject foundationPrefab;
+    [SerializeField] private PlayerHotbar hotbar;
 
     [Header("Settings")]
     [SerializeField] private float maxBuildDistance = 8f;
@@ -32,6 +33,9 @@ public class BuildingPreview : MonoBehaviour
             return;
         }
 
+        if (hotbar == null)
+            hotbar = GetComponent<PlayerHotbar>();
+
         previewObject = Instantiate(foundationPrefab);
         previewObject.name = "FoundationPreview";
 
@@ -48,7 +52,16 @@ public class BuildingPreview : MonoBehaviour
     {
         if (previewObject == null)
             return;
+        InventorySlot selectedSlot = hotbar != null ? hotbar.SelectedSlot : null;
 
+        if (selectedSlot != null &&
+            !selectedSlot.IsEmpty &&
+            selectedSlot.Item is ToolItemDefinition selectedTool &&
+            selectedTool.ToolType == ToolType.Hammer)
+        {
+            previewObject.SetActive(false);
+            return;
+        }
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
             currentRotation += 90f;

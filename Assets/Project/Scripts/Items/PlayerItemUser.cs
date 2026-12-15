@@ -208,7 +208,7 @@ public class PlayerItemUser : MonoBehaviour
 
         ToolUseContext context = new ToolUseContext(
             gameObject, playerCamera, tool, slot, inventory, survival);
-
+        Debug.Log($"[ItemUser] UseTool: {tool.ToolType}", this);
         tools.TryUse(context);
         nextUseTime = Time.time + useCooldown;
     }

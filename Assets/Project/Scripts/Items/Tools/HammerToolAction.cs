@@ -23,20 +23,31 @@ public class HammerToolAction : ToolActionBase
             context.ViewOrigin.forward
         );
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, removeDistance))
-            return;
+        RaycastHit[] hits = Physics.RaycastAll(ray, removeDistance);
+        Debug.Log($"[Hammer] Всего попаданий: {hits.Length}");
 
-        Transform target = hit.transform;
-
-        // Поднимаемся до непосредственного дочернего объекта Raft_Test.
-        while (target != null && target.parent != raftBuilding.transform)
+        foreach (RaycastHit h in hits)
         {
-            target = target.parent;
+            Debug.Log($"[Hammer] Попадание: {h.transform.name} | Родитель: {(h.transform.parent != null ? h.transform.parent.name : "нет")}");
+        }
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
+        {
+            Transform target = hit.transform;
+
+            while (target != null && target.parent != raftBuilding.transform)
+                target = target.parent;
+
+            if (target == null)
+                continue;
+
+            Debug.Log($"[Hammer] Найдена постройка: {target.name}");
+
+            raftBuilding.RemoveFoundation(target);
+            return;
         }
 
-        if (target == null || target.parent != raftBuilding.transform)
-            return;
-
-        raftBuilding.RemoveFoundation(target);
+        Debug.Log("[Hammer] Фундамент не найден.");
     }
 }

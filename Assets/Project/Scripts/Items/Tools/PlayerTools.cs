@@ -15,7 +15,10 @@ public class PlayerTools : MonoBehaviour
     private void Awake()
     {
         foreach (ToolActionBase handler in GetComponentsInChildren<ToolActionBase>(true))
+        {
             RegisterHandler(handler);
+            Debug.Log($"[Tools] Зарегистрирован обработчик: {handler.ToolType}", handler);
+        }
     }
 
     public void RegisterHandler(ToolActionBase handler)

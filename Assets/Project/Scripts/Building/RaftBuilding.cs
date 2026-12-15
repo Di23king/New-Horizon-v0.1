@@ -39,6 +39,9 @@ public class RaftBuilding : MonoBehaviour
         if (foundation == null || buildGrid == null)
             return;
 
+        if (!foundations.Contains(foundation))
+            foundations.Add(foundation);
+
         occupiedCells.Add(GetCell(foundation.position));
     }
 
