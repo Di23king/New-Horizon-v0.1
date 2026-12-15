@@ -9,5 +9,6 @@ public enum ToolType
     Hook = 3,
     Shovel = 4,
     MetalDetector = 5,
-    Harpoon = 6
+    Harpoon = 6,
+    Hammer = 7
 }

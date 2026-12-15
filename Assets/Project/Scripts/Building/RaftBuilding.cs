@@ -84,4 +84,15 @@ public class RaftBuilding : MonoBehaviour
 
         return false;
     }
+    public bool RemoveFoundation(Transform foundation)
+    {
+        if (foundation == null || !foundations.Contains(foundation))
+            return false;
+
+        UnregisterFoundation(foundation);
+        foundations.Remove(foundation);
+        Destroy(foundation.gameObject);
+
+        return true;
+    }
 }
