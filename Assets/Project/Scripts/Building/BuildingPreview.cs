@@ -100,6 +100,17 @@ public class BuildingPreview : MonoBehaviour
                     raftBuilding.transform
                 );
 
+                BuildablePiece piece = placedFoundation.GetComponent<BuildablePiece>();
+
+                if (piece != null)
+                {
+                    piece.Initialize();
+                }
+                else
+                {
+                    Debug.LogWarning("[BuildingPreview] У постройки отсутствует BuildablePiece!");
+                }
+
                 raftBuilding.RegisterFoundation(placedFoundation.transform);
             }
         }

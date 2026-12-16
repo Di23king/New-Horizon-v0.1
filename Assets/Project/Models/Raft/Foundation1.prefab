@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 64678976717748209}
   - component: {fileID: 1996104532001999027}
   - component: {fileID: 7310482956120384711}
+  - component: {fileID: -6515813200873839148}
   m_Layer: 0
   m_Name: Foundation1
   m_TagString: Untagged
@@ -115,3 +116,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 110953413095685512, guid: 46549743779a6c74b99fd33ec51a41c7, type: 3}
+--- !u!114 &-6515813200873839148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6926493892978368124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa15ea0b6caf5b4cbf4ab557a0758e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildablePiece
+  maxHealth: 100

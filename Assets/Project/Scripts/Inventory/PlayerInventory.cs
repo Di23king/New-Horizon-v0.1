@@ -8,6 +8,10 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField, Min(1)] private int slotCount = 30;
     [SerializeField] private bool logOperations = true;
 
+    [Header("Starting Items")]
+    [SerializeField] private ItemDefinition startingItem;
+    [SerializeField, Min(1)] private int startingAmount = 1;
+
     [Header("Slots (создаются при запуске, только для просмотра)")]
     [SerializeField] private InventorySlot[] slots;
 
@@ -22,6 +26,9 @@ public class PlayerInventory : MonoBehaviour
     private void Awake()
     {
         BuildSlots();
+
+        if (startingItem != null)
+            AddItem(startingItem, startingAmount);
     }
 
     private void BuildSlots()
