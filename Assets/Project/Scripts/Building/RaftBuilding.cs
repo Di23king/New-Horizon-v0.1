@@ -87,6 +87,30 @@ public class RaftBuilding : MonoBehaviour
 
         return false;
     }
+
+    /// <summary>
+    /// Поднимается от любого трансформа (коллайдер, меш, дочерний объект)
+    /// до зарегистрированного фундамента. false — объект не относится к плоту.
+    /// </summary>
+    public bool TryGetFoundation(Transform source, out Transform foundation)
+    {
+        Transform current = source;
+
+        while (current != null)
+        {
+            if (foundations.Contains(current))
+            {
+                foundation = current;
+                return true;
+            }
+
+            current = current.parent;
+        }
+
+        foundation = null;
+        return false;
+    }
+
     public bool RemoveFoundation(Transform foundation)
     {
         if (foundation == null || !foundations.Contains(foundation))

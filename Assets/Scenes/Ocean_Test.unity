@@ -391,11 +391,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 689052641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &60745066 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6926493892978368124, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
-  m_PrefabInstance: {fileID: 449892380}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &114742767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1933,38 +1928,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6926493892978368124, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 449892384}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
 --- !u!4 &449892381 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 449037100439781284, guid: b90df64aa7f2a8f40ab927bffe4685d5, type: 3}
   m_PrefabInstance: {fileID: 449892380}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &449892384
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 60745066}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 110953413095685512, guid: 46549743779a6c74b99fd33ec51a41c7, type: 3}
 --- !u!1001 &479785963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2287,6 +2257,7 @@ GameObject:
   m_Component:
   - component: {fileID: 528527721}
   - component: {fileID: 528527720}
+  - component: {fileID: 528527722}
   m_Layer: 0
   m_Name: NH_CloudSystem
   m_TagString: Untagged
@@ -2339,11 +2310,82 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.49547, y: 1, z: 1.35838}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1000, y: 1000, z: 1000}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &528527722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528527719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5319c9a7acf72724894d6e7efb63643b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewHorizon.Clouds.NHCloudController
+  textureSet: {fileID: 528527720}
+  cloudMaterial: {fileID: 2100000, guid: e4488714e3d7aa947a918db83b1699fb, type: 2}
+  cloudMaterialLow: {fileID: 2100000, guid: e4488714e3d7aa947a918db83b1699fb, type: 2}
+  dayNight: {fileID: 980008210}
+  targetCamera: {fileID: 606126149}
+  followTarget: {fileID: 1917840236}
+  quality: 1
+  presets:
+  - domeSegments: 32
+    domeRings: 10
+    useFourthLayer: 0
+  - domeSegments: 48
+    domeRings: 16
+    useFourthLayer: 1
+  - domeSegments: 64
+    domeRings: 24
+    useFourthLayer: 1
+  domeRadius: 1000
+  verticalOffset: 0
+  horizonDropDegrees: 3
+  horizonFadeDegrees: 25
+  projectionBias: 0.2
+  domeTiling: 0.6
+  renderQueue: 2501
+  windDirectionDegrees: 35
+  windSpeedMultiplier: 1
+  useUnscaledTime: 0
+  layers:
+  - weight: 1
+    scale: 1
+    speed: 0.004
+    directionOffset: -20
+  - weight: 1
+    scale: 1.31
+    speed: 0.0065
+    directionOffset: 10
+  - weight: 1
+    scale: 0.77
+    speed: 0.0025
+    directionOffset: 25
+  - weight: 0.75
+    scale: 1.63
+    speed: 0.01
+    directionOffset: -8
+  threshold: 0.1
+  softness: 0.6
+  density: 1.5
+  cloudOpacity: 1
+  dayColor: {r: 1, g: 1, b: 1, a: 1}
+  dawnColor: {r: 1, g: 0.78, b: 0.68, a: 1}
+  sunsetColor: {r: 1, g: 0.52, b: 0.24, a: 1}
+  nightColor: {r: 0.07, g: 0.09, b: 0.15, a: 1}
+  dayOpacity: 1
+  dawnOpacity: 0.9
+  sunsetOpacity: 0.95
+  nightOpacity: 0.35
+  twilightWarmth: 1
+  colorSmoothing: 1
+  fallbackDaylight: 1
 --- !u!1 &606126145
 GameObject:
   m_ObjectHideFlags: 0
@@ -6276,6 +6318,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HammerToolAction
   raftBuilding: {fileID: 1967959452}
   removeDistance: 5
+  removeLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  logDebug: 0
 --- !u!1 &1934398789
 GameObject:
   m_ObjectHideFlags: 0

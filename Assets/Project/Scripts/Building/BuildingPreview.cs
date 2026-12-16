@@ -22,13 +22,14 @@ public class BuildingPreview : MonoBehaviour
     private MaterialPropertyBlock propertyBlock;
 
     private float currentRotation;
+    private readonly RaycastHit[] hitBuffer = new RaycastHit[16];
 
     private void Start()
     {
         if (foundationPrefab == null || playerCamera == null ||
             raftBuilding == null || raftBuilding.BuildGrid == null)
         {
-            Debug.LogError("BuildingPreview: �� ��������� ����������� ������!");
+            Debug.LogError("BuildingPreview: не назначены необходимые ссылки!");
             enabled = false;
             return;
         }
@@ -52,16 +53,14 @@ public class BuildingPreview : MonoBehaviour
     {
         if (previewObject == null)
             return;
-        InventorySlot selectedSlot = hotbar != null ? hotbar.SelectedSlot : null;
 
-        if (selectedSlot != null &&
-            !selectedSlot.IsEmpty &&
-            selectedSlot.Item is ToolItemDefinition selectedTool &&
-            selectedTool.ToolType == ToolType.Hammer)
+        // С молотком в руке строительство полностью отключено: ЛКМ обрабатывает HammerToolAction.
+        if (IsHammerSelected())
         {
             previewObject.SetActive(false);
             return;
         }
+
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
             currentRotation += 90f;
@@ -73,7 +72,7 @@ public class BuildingPreview : MonoBehaviour
             new Vector3(0.5f, 0.5f, 0f)
         );
 
-        if (Physics.Raycast(ray, out RaycastHit hit, maxBuildDistance, buildLayer))
+        if (TryGetBuildSurfaceHit(ray, out RaycastHit hit))
         {
             Vector3 snappedPosition = raftBuilding.BuildGrid.SnapPosition(hit.point);
 
@@ -108,6 +107,47 @@ public class BuildingPreview : MonoBehaviour
         {
             previewObject.SetActive(false);
         }
+    }
+
+    private bool IsHammerSelected()
+    {
+        InventorySlot slot = hotbar != null ? hotbar.SelectedSlot : null;
+
+        return slot != null &&
+               !slot.IsEmpty &&
+               slot.Item is ToolItemDefinition tool &&
+               tool.ToolType == ToolType.Hammer;
+    }
+
+    /// <summary>
+    /// Ближайшее попадание, не принадлежащее уже установленным фундаментам.
+    /// Иначе после появления коллайдеров на фундаментах луч упирался бы в них,
+    /// и выбор клетки рядом с плотом работал бы не так, как раньше.
+    /// </summary>
+    private bool TryGetBuildSurfaceHit(Ray ray, out RaycastHit result)
+    {
+        int count = Physics.RaycastNonAlloc(ray, hitBuffer, maxBuildDistance, buildLayer);
+
+        result = default;
+        float best = float.MaxValue;
+        bool found = false;
+
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit candidate = hitBuffer[i];
+
+            if (candidate.distance >= best)
+                continue;
+
+            if (raftBuilding.TryGetFoundation(candidate.transform, out _))
+                continue;
+
+            best = candidate.distance;
+            result = candidate;
+            found = true;
+        }
+
+        return found;
     }
 
     private void SetPreviewColor(Color color)

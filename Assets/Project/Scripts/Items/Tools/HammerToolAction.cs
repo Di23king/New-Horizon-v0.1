@@ -7,6 +7,8 @@ public class HammerToolAction : ToolActionBase
 
     [Header("Settings")]
     [SerializeField] private float removeDistance = 5f;
+    [SerializeField] private LayerMask removeLayers = ~0;
+    [SerializeField] private bool logDebug = false;
 
     public override ToolType ToolType => ToolType.Hammer;
 
@@ -23,31 +25,31 @@ public class HammerToolAction : ToolActionBase
             context.ViewOrigin.forward
         );
 
-        RaycastHit[] hits = Physics.RaycastAll(ray, removeDistance);
-        Debug.Log($"[Hammer] Всего попаданий: {hits.Length}");
+        RaycastHit[] hits = Physics.RaycastAll(
+            ray,
+            removeDistance,
+            removeLayers,
+            QueryTriggerInteraction.Ignore
+        );
 
-        foreach (RaycastHit h in hits)
-        {
-            Debug.Log($"[Hammer] Попадание: {h.transform.name} | Родитель: {(h.transform.parent != null ? h.transform.parent.name : "нет")}");
-        }
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
         foreach (RaycastHit hit in hits)
         {
-            Transform target = hit.transform;
+            if (logDebug)
+                Debug.Log($"[Hammer] РџРѕРїР°РґР°РЅРёРµ: {hit.collider.name} ({hit.distance:0.0} Рј)", hit.collider);
 
-            while (target != null && target.parent != raftBuilding.transform)
-                target = target.parent;
-
-            if (target == null)
+            // РћРєРµР°РЅ, Р·РµРјР»СЏ Рё РїСЂРѕС‡РµРµ РїСЂРѕСЃС‚Рѕ РїСЂРѕРїСѓСЃРєР°СЋС‚СЃСЏ: РёС‰РµРј С‚РѕР»СЊРєРѕ СѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹Рµ С„СѓРЅРґР°РјРµРЅС‚С‹.
+            if (!raftBuilding.TryGetFoundation(hit.transform, out Transform foundation))
                 continue;
 
-            Debug.Log($"[Hammer] Найдена постройка: {target.name}");
+            if (raftBuilding.RemoveFoundation(foundation) && logDebug)
+                Debug.Log($"[Hammer] Р¤СѓРЅРґР°РјРµРЅС‚ СѓРґР°Р»С‘РЅ: {foundation.name}");
 
-            raftBuilding.RemoveFoundation(target);
             return;
         }
 
-        Debug.Log("[Hammer] Фундамент не найден.");
+        if (logDebug)
+            Debug.Log($"[Hammer] Р¤СѓРЅРґР°РјРµРЅС‚ РЅРµ РЅР°Р№РґРµРЅ (РїРѕРїР°РґР°РЅРёР№: {hits.Length}).");
     }
 }
