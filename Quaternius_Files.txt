@@ -1,0 +1,273 @@
+Структура папок
+Серийный номер тома: 00000080 0F68:19F6
+D:\NEWHORIZON\GAME\NEWHORIZON\ASSETS\PROJECT\MODELS\CHARACTERS\QUATERNIUS
+|   Base Characters.meta
+|   Hairstyles.meta
+|   License_Standard.txt
+|   License_Standard.txt.meta
+|   Preview.png
+|   Preview.png.meta
+|   
++---Base Characters
+|   |   Godot - UE.meta
+|   |   Textures.meta
+|   |   Unity.meta
+|   |   Unreal-Engine-README.txt
+|   |   Unreal-Engine-README.txt.meta
+|   |   
+|   +---Godot - UE
+|   |       Superhero_Female_FullBody.bin
+|   |       Superhero_Female_FullBody.bin.meta
+|   |       Superhero_Female_FullBody.gltf
+|   |       Superhero_Female_FullBody.gltf.meta
+|   |       Superhero_Male_FullBody.bin
+|   |       Superhero_Male_FullBody.bin.meta
+|   |       Superhero_Male_FullBody.gltf
+|   |       Superhero_Male_FullBody.gltf.meta
+|   |       T_Eye_Brown.png
+|   |       T_Eye_Brown.png.meta
+|   |       T_Eye_Normal.png
+|   |       T_Eye_Normal.png.meta
+|   |       T_Hair_1_BaseColor.png
+|   |       T_Hair_1_BaseColor.png.meta
+|   |       T_Hair_1_BaseColor_png.png
+|   |       T_Hair_1_BaseColor_png.png.meta
+|   |       T_Hair_1_Normal.png
+|   |       T_Hair_1_Normal.png.meta
+|   |       T_Hair_2_BaseColor.png
+|   |       T_Hair_2_BaseColor.png.meta
+|   |       T_Hair_2_BaseColor_png.png
+|   |       T_Hair_2_BaseColor_png.png.meta
+|   |       T_Hair_2_Normal.png
+|   |       T_Hair_2_Normal.png.meta
+|   |       T_Superhero_Female_Dark_BaseColor.png
+|   |       T_Superhero_Female_Dark_BaseColor.png.meta
+|   |       T_Superhero_Female_Normal.png
+|   |       T_Superhero_Female_Normal.png.meta
+|   |       T_Superhero_Female_Roughness.png
+|   |       T_Superhero_Female_Roughness.png.meta
+|   |       T_Superhero_Male_Dark.png
+|   |       T_Superhero_Male_Dark.png.meta
+|   |       T_Superhero_Male_Normal.png
+|   |       T_Superhero_Male_Normal.png.meta
+|   |       T_Superhero_Male_Roughness.png
+|   |       T_Superhero_Male_Roughness.png.meta
+|   |       
+|   +---Textures
+|   |   |   Normals Unity - Godot.meta
+|   |   |   T_Eye_Brown.png
+|   |   |   T_Eye_Brown.png.meta
+|   |   |   T_Eye_Normal.png
+|   |   |   T_Eye_Normal.png.meta
+|   |   |   T_Hair_1_BaseColor.png
+|   |   |   T_Hair_1_BaseColor.png.meta
+|   |   |   T_Hair_1_Normal.png
+|   |   |   T_Hair_1_Normal.png.meta
+|   |   |   T_Hair_2_BaseColor.png
+|   |   |   T_Hair_2_BaseColor.png.meta
+|   |   |   T_Hair_2_Normal.png
+|   |   |   T_Hair_2_Normal.png.meta
+|   |   |   T_Superhero_Female_Dark_BaseColor.png
+|   |   |   T_Superhero_Female_Dark_BaseColor.png.meta
+|   |   |   T_Superhero_Female_Light_BaseColor.png
+|   |   |   T_Superhero_Female_Light_BaseColor.png.meta
+|   |   |   T_Superhero_Female_Normal.png
+|   |   |   T_Superhero_Female_Normal.png.meta
+|   |   |   T_Superhero_Female_Roughness.png
+|   |   |   T_Superhero_Female_Roughness.png.meta
+|   |   |   T_Superhero_Male_Dark.png
+|   |   |   T_Superhero_Male_Dark.png.meta
+|   |   |   T_Superhero_Male_Ligh.png
+|   |   |   T_Superhero_Male_Ligh.png.meta
+|   |   |   T_Superhero_Male_Normal.png
+|   |   |   T_Superhero_Male_Normal.png.meta
+|   |   |   T_Superhero_Male_Roughness.png
+|   |   |   T_Superhero_Male_Roughness.png.meta
+|   |   |   
+|   |   \---Normals Unity - Godot
+|   |           T_Eye_Normal.png
+|   |           T_Eye_Normal.png.meta
+|   |           T_Hair_1_Normal.png
+|   |           T_Hair_1_Normal.png.meta
+|   |           T_Hair_2_Normal.png
+|   |           T_Hair_2_Normal.png.meta
+|   |           T_Superhero_Female_Normal.png
+|   |           T_Superhero_Female_Normal.png.meta
+|   |           T_Superhero_Male_Normal.png
+|   |           T_Superhero_Male_Normal.png.meta
+|   |           
+|   \---Unity
+|           Superhero_Female_FullBody.fbx
+|           Superhero_Female_FullBody.fbx.meta
+|           Superhero_Male_FullBody.fbx
+|           Superhero_Male_FullBody.fbx.meta
+|           
+\---Hairstyles
+    |   Origin at 0.meta
+    |   Rigged to Head Bone.meta
+    |   Textures.meta
+    |   
+    +---Origin at 0
+    |   |   FBX (Unity).meta
+    |   |   FBX (Unreal Engine).meta
+    |   |   glTF (Godot).meta
+    |   |   
+    |   +---FBX (Unity)
+    |   |       Eyebrows_Female.fbx
+    |   |       Eyebrows_Female.fbx.meta
+    |   |       Eyebrows_Regular.fbx
+    |   |       Eyebrows_Regular.fbx.meta
+    |   |       Hair_Beard.fbx
+    |   |       Hair_Beard.fbx.meta
+    |   |       Hair_Buns.fbx
+    |   |       Hair_Buns.fbx.meta
+    |   |       Hair_Buzzed.fbx
+    |   |       Hair_Buzzed.fbx.meta
+    |   |       Hair_BuzzedFemale.fbx
+    |   |       Hair_BuzzedFemale.fbx.meta
+    |   |       Hair_Long.fbx
+    |   |       Hair_Long.fbx.meta
+    |   |       Hair_SimpleParted.fbx
+    |   |       Hair_SimpleParted.fbx.meta
+    |   |       
+    |   +---FBX (Unreal Engine)
+    |   |       Eyebrows_Female.fbx
+    |   |       Eyebrows_Female.fbx.meta
+    |   |       Eyebrows_Regular.fbx
+    |   |       Eyebrows_Regular.fbx.meta
+    |   |       Hair_Beard.fbx
+    |   |       Hair_Beard.fbx.meta
+    |   |       Hair_Buns.fbx
+    |   |       Hair_Buns.fbx.meta
+    |   |       Hair_Buzzed.fbx
+    |   |       Hair_Buzzed.fbx.meta
+    |   |       Hair_BuzzedFemale.fbx
+    |   |       Hair_BuzzedFemale.fbx.meta
+    |   |       Hair_Long.fbx
+    |   |       Hair_Long.fbx.meta
+    |   |       Hair_SimpleParted.fbx
+    |   |       Hair_SimpleParted.fbx.meta
+    |   |       
+    |   \---glTF (Godot)
+    |           Eyebrows_Female.bin
+    |           Eyebrows_Female.bin.meta
+    |           Eyebrows_Female.gltf
+    |           Eyebrows_Female.gltf.meta
+    |           Eyebrows_Regular.bin
+    |           Eyebrows_Regular.bin.meta
+    |           Eyebrows_Regular.gltf
+    |           Eyebrows_Regular.gltf.meta
+    |           Hair_Beard.bin
+    |           Hair_Beard.bin.meta
+    |           Hair_Beard.gltf
+    |           Hair_Beard.gltf.meta
+    |           Hair_Buns.bin
+    |           Hair_Buns.bin.meta
+    |           Hair_Buns.gltf
+    |           Hair_Buns.gltf.meta
+    |           Hair_Buzzed.bin
+    |           Hair_Buzzed.bin.meta
+    |           Hair_Buzzed.gltf
+    |           Hair_Buzzed.gltf.meta
+    |           Hair_BuzzedFemale.bin
+    |           Hair_BuzzedFemale.bin.meta
+    |           Hair_BuzzedFemale.gltf
+    |           Hair_BuzzedFemale.gltf.meta
+    |           Hair_Long.bin
+    |           Hair_Long.bin.meta
+    |           Hair_Long.gltf
+    |           Hair_Long.gltf.meta
+    |           Hair_SimpleParted.bin
+    |           Hair_SimpleParted.bin.meta
+    |           Hair_SimpleParted.gltf
+    |           Hair_SimpleParted.gltf.meta
+    |           T_Hair_1_BaseColor.png
+    |           T_Hair_1_BaseColor.png.meta
+    |           T_Hair_1_Normal.png
+    |           T_Hair_1_Normal.png.meta
+    |           T_Hair_2_BaseColor.png
+    |           T_Hair_2_BaseColor.png.meta
+    |           T_Hair_2_Normal.png
+    |           T_Hair_2_Normal.png.meta
+    |           
+    +---Rigged to Head Bone
+    |   |   FBX (Unity).meta
+    |   |   glTF (Godot -Unreal).meta
+    |   |   
+    |   +---FBX (Unity)
+    |   |       Eyebrows_Female.fbx
+    |   |       Eyebrows_Female.fbx.meta
+    |   |       Eyebrows_Regular.fbx
+    |   |       Eyebrows_Regular.fbx.meta
+    |   |       Hair_Beard.fbx
+    |   |       Hair_Beard.fbx.meta
+    |   |       Hair_Buns.fbx
+    |   |       Hair_Buns.fbx.meta
+    |   |       Hair_Buzzed.fbx
+    |   |       Hair_Buzzed.fbx.meta
+    |   |       Hair_BuzzedFemale.fbx
+    |   |       Hair_BuzzedFemale.fbx.meta
+    |   |       Hair_Long.fbx
+    |   |       Hair_Long.fbx.meta
+    |   |       Hair_SimpleParted.fbx
+    |   |       Hair_SimpleParted.fbx.meta
+    |   |       
+    |   \---glTF (Godot -Unreal)
+    |           Eyebrows_Female.bin
+    |           Eyebrows_Female.bin.meta
+    |           Eyebrows_Female.gltf
+    |           Eyebrows_Female.gltf.meta
+    |           Eyebrows_Regular.bin
+    |           Eyebrows_Regular.bin.meta
+    |           Eyebrows_Regular.gltf
+    |           Eyebrows_Regular.gltf.meta
+    |           Hair_Beard.bin
+    |           Hair_Beard.bin.meta
+    |           Hair_Beard.gltf
+    |           Hair_Beard.gltf.meta
+    |           Hair_Buns.bin
+    |           Hair_Buns.bin.meta
+    |           Hair_Buns.gltf
+    |           Hair_Buns.gltf.meta
+    |           Hair_Buzzed.bin
+    |           Hair_Buzzed.bin.meta
+    |           Hair_Buzzed.gltf
+    |           Hair_Buzzed.gltf.meta
+    |           Hair_BuzzedFemale.bin
+    |           Hair_BuzzedFemale.bin.meta
+    |           Hair_BuzzedFemale.gltf
+    |           Hair_BuzzedFemale.gltf.meta
+    |           Hair_Long.bin
+    |           Hair_Long.bin.meta
+    |           Hair_Long.gltf
+    |           Hair_Long.gltf.meta
+    |           Hair_SimpleParted.bin
+    |           Hair_SimpleParted.bin.meta
+    |           Hair_SimpleParted.gltf
+    |           Hair_SimpleParted.gltf.meta
+    |           T_Hair_1_BaseColor.png
+    |           T_Hair_1_BaseColor.png.meta
+    |           T_Hair_1_Normal.png
+    |           T_Hair_1_Normal.png.meta
+    |           T_Hair_2_BaseColor.png
+    |           T_Hair_2_BaseColor.png.meta
+    |           T_Hair_2_Normal.png
+    |           T_Hair_2_Normal.png.meta
+    |           
+    \---Textures
+        |   Normals Unity - Godot.meta
+        |   T_Hair_1_BaseColor.png
+        |   T_Hair_1_BaseColor.png.meta
+        |   T_Hair_1_Normal.png
+        |   T_Hair_1_Normal.png.meta
+        |   T_Hair_2_BaseColor.png
+        |   T_Hair_2_BaseColor.png.meta
+        |   T_Hair_2_Normal.png
+        |   T_Hair_2_Normal.png.meta
+        |   
+        \---Normals Unity - Godot
+                T_Hair_1_Normal.png
+                T_Hair_1_Normal.png.meta
+                T_Hair_2_Normal.png
+                T_Hair_2_Normal.png.meta
+                
