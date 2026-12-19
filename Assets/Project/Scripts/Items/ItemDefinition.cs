@@ -19,7 +19,9 @@ public class ItemDefinition : ScriptableObject
     public string Description => description;
     public Sprite Icon => icon;
     public ItemType Type => itemType;
-    public int MaxStackSize => Mathf.Max(1, maxStackSize);
+    public virtual int MaxStackSize => Mathf.Max(1, maxStackSize);
+
+    public virtual ItemInstanceData CreateInstanceData() => null;
 
 #if UNITY_EDITOR
     protected virtual void OnValidate()

@@ -2,7 +2,7 @@
 using System.Text;
 using UnityEngine;
 
-public class PlayerInventory : MonoBehaviour
+public class PlayerInventory : MonoBehaviour, IItemContainer
 {
     [Header("Settings")]
     [SerializeField, Min(1)] private int slotCount = 30;
@@ -21,7 +21,25 @@ public class PlayerInventory : MonoBehaviour
 
     public event Action InventoryChanged;
 
+    public Func<ItemDefinition, int, int> OverflowHandler { get; set; }
+
+    event Action IItemContainer.ContentsChanged
+    {
+        add { InventoryChanged += value; }
+        remove { InventoryChanged -= value; }
+    }
+
     public int SlotCount => slots != null ? slots.Length : slotCount;
+
+    public bool CanPlace(int index, ItemDefinition item)
+    {
+        return index >= 0 && index < SlotCount && item != null;
+    }
+
+    public void NotifyChanged()
+    {
+        InventoryChanged?.Invoke();
+    }
 
     private void Awake()
     {
@@ -33,7 +51,7 @@ public class PlayerInventory : MonoBehaviour
 
     private void BuildSlots()
     {
-        slots = new InventorySlot[slotCount];
+        slots = new InventorySlot[Mathf.Max(1, slotCount)];
 
         for (int i = 0; i < slots.Length; i++)
             slots[i] = new InventorySlot();
@@ -55,9 +73,6 @@ public class PlayerInventory : MonoBehaviour
         return slots[index];
     }
 
-    /// <summary>
-    /// Возвращает количество, которое НЕ удалось добавить.
-    /// </summary>
     public int AddItem(ItemDefinition item, int amount)
     {
         EnsureSlots();
@@ -74,12 +89,12 @@ public class PlayerInventory : MonoBehaviour
         int remaining = amount;
         int maxStack = item.MaxStackSize;
 
-        // Сначала заполняем существующие стопки.
+        // Заполняем существующие стопки.
         for (int i = 0; i < slots.Length && remaining > 0; i++)
         {
             InventorySlot slot = slots[i];
 
-            if (slot.IsEmpty || slot.Item != item)
+            if (slot.IsEmpty || slot.Item != item || slot.Data != null)
                 continue;
 
             int space = maxStack - slot.Quantity;
@@ -93,7 +108,7 @@ public class PlayerInventory : MonoBehaviour
             remaining -= toAdd;
         }
 
-        // Затем занимаем свободные слоты.
+        // Занимаем свободные слоты.
         for (int i = 0; i < slots.Length && remaining > 0; i++)
         {
             InventorySlot slot = slots[i];
@@ -105,6 +120,16 @@ public class PlayerInventory : MonoBehaviour
 
             slot.Set(item, toAdd);
             remaining -= toAdd;
+        }
+
+        // Передаём остаток в рюкзак.
+        if (remaining > 0 && OverflowHandler != null)
+        {
+            remaining = Mathf.Clamp(
+                OverflowHandler(item, remaining),
+                0,
+                remaining
+            );
         }
 
         int added = amount - remaining;
@@ -125,9 +150,6 @@ public class PlayerInventory : MonoBehaviour
         return remaining;
     }
 
-    /// <summary>
-    /// Убирает предметы целиком или ничего.
-    /// </summary>
     public bool RemoveItem(ItemDefinition item, int amount)
     {
         EnsureSlots();
@@ -151,7 +173,7 @@ public class PlayerInventory : MonoBehaviour
         {
             InventorySlot slot = slots[i];
 
-            if (slot.IsEmpty || slot.Item != item)
+            if (slot.IsEmpty || slot.Item != item || slot.Data != null)
                 continue;
 
             int toRemove = Mathf.Min(slot.Quantity, remaining);
@@ -165,6 +187,9 @@ public class PlayerInventory : MonoBehaviour
             remaining -= toRemove;
         }
 
+        if (remaining > 0)
+            return false;
+
         InventoryChanged?.Invoke();
 
         if (logOperations)
@@ -173,11 +198,6 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
-    /// <summary>
-    /// Убирает предметы именно из указанного слота (а не из любого с таким предметом).
-    /// Целиком или ничего: false, если слот не принадлежит инвентарю, пуст,
-    /// содержит другой предмет или в нём меньше нужного количества.
-    /// </summary>
     public bool TryConsumeFromSlot(InventorySlot slot, ItemDefinition expectedItem, int amount = 1)
     {
         EnsureSlots();
@@ -250,7 +270,7 @@ public class PlayerInventory : MonoBehaviour
 
             if (slot.IsEmpty)
                 space += maxStack;
-            else if (slot.Item == item)
+            else if (slot.Item == item && slot.Data == null)
                 space += Mathf.Max(0, maxStack - slot.Quantity);
         }
 
@@ -271,9 +291,10 @@ public class PlayerInventory : MonoBehaviour
 
         ItemDefinition firstItem = first.Item;
         int firstQuantity = first.Quantity;
+        ItemInstanceData firstData = first.Data;
 
-        first.Set(second.Item, second.Quantity);
-        second.Set(firstItem, firstQuantity);
+        first.Assign(second.Item, second.Quantity, second.Data);
+        second.Assign(firstItem, firstQuantity, firstData);
 
         InventoryChanged?.Invoke();
         return true;

@@ -10,11 +10,20 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     [SerializeField] private TMP_Text itemQuantity;
 
     private PlayerInventory inventory;
+    private IItemContainer container;
     private int slotIndex;
 
     public void Initialize(PlayerInventory playerInventory, int index)
     {
         inventory = playerInventory;
+        container = playerInventory;
+        slotIndex = index;
+    }
+
+    public void Initialize(IItemContainer itemContainer, int index)
+    {
+        inventory = itemContainer as PlayerInventory;
+        container = itemContainer;
         slotIndex = index;
     }
 
@@ -27,7 +36,6 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         }
 
         Sprite icon = slot.Item.Icon;
-
         itemIcon.sprite = icon;
         itemIcon.enabled = icon != null;
 
@@ -42,17 +50,12 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         itemIcon.enabled = false;
         itemQuantity.text = string.Empty;
     }
-    public void OnBeginDrag(PointerEventData eventData)
-    {
-    }
 
-    public void OnDrag(PointerEventData eventData)
-    {
-    }
+    public void OnBeginDrag(PointerEventData eventData) { }
 
-    public void OnEndDrag(PointerEventData eventData)
-    {
-    }
+    public void OnDrag(PointerEventData eventData) { }
+
+    public void OnEndDrag(PointerEventData eventData) { }
 
     public void OnDrop(PointerEventData eventData)
     {
@@ -64,9 +67,19 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         if (draggedSlot == null || draggedSlot == this)
             return;
 
-        if (inventory == null || draggedSlot.inventory == null)
+        if (container == null || draggedSlot.container == null)
             return;
 
-        inventory.SwapSlots(slotIndex, draggedSlot.slotIndex);
+        if (inventory != null && inventory == draggedSlot.inventory)
+        {
+            inventory.SwapSlots(slotIndex, draggedSlot.slotIndex);
+            return;
+        }
+
+        ItemTransfer.TryTransfer(
+            draggedSlot.container,
+            draggedSlot.slotIndex,
+            container,
+            slotIndex);
     }
 }

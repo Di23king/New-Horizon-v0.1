@@ -7,6 +7,8 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private GameObject inventoryPanel;
+    [Tooltip("Необязательно: плавное открытие/закрытие и затемнение фона.")]
+    [SerializeField] private InventoryPanelAnimator panelAnimator;
     [SerializeField] private Transform slotsParent;
     [SerializeField] private InventorySlotUI slotPrefab;
 
@@ -40,6 +42,8 @@ public class InventoryUI : MonoBehaviour
         }
         if (playerController == null)
             playerController = FindFirstObjectByType<PlayerController>();
+        if (panelAnimator == null)
+            panelAnimator = inventoryPanel.GetComponent<InventoryPanelAnimator>();
         CreateSlots();
 
         playerInventory.InventoryChanged += Refresh;
@@ -95,7 +99,17 @@ public class InventoryUI : MonoBehaviour
     private void ToggleInventory()
     {
         isOpen = !isOpen;
-        inventoryPanel.SetActive(isOpen);
+        if (panelAnimator != null)
+        {
+            if (isOpen)
+                panelAnimator.Show();
+            else
+                panelAnimator.Hide();
+        }
+        else
+        {
+            inventoryPanel.SetActive(isOpen);
+        }
 
         if (isOpen)
         {
