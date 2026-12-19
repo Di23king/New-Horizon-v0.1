@@ -257,6 +257,28 @@ public class PlayerInventory : MonoBehaviour
         return space;
     }
 
+    public bool SwapSlots(int firstIndex, int secondIndex)
+    {
+        EnsureSlots();
+
+        if (firstIndex < 0 || firstIndex >= slots.Length ||
+            secondIndex < 0 || secondIndex >= slots.Length ||
+            firstIndex == secondIndex)
+            return false;
+
+        InventorySlot first = slots[firstIndex];
+        InventorySlot second = slots[secondIndex];
+
+        ItemDefinition firstItem = first.Item;
+        int firstQuantity = first.Quantity;
+
+        first.Set(second.Item, second.Quantity);
+        second.Set(firstItem, firstQuantity);
+
+        InventoryChanged?.Invoke();
+        return true;
+    }
+
     // ---------- Debug ----------
 
     [ContextMenu("Debug: Log Contents")]

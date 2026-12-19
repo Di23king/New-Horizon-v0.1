@@ -5,6 +5,7 @@ public class InventoryUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerInventory playerInventory;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private GameObject inventoryPanel;
     [SerializeField] private Transform slotsParent;
     [SerializeField] private InventorySlotUI slotPrefab;
@@ -37,7 +38,8 @@ public class InventoryUI : MonoBehaviour
             enabled = false;
             return;
         }
-
+        if (playerController == null)
+            playerController = FindFirstObjectByType<PlayerController>();
         CreateSlots();
 
         playerInventory.InventoryChanged += Refresh;
@@ -72,6 +74,7 @@ public class InventoryUI : MonoBehaviour
 
             slotUI.gameObject.SetActive(true);
             slotUIs[i] = slotUI;
+            slotUI.Initialize(playerInventory, i);
         }
     }
 
@@ -92,19 +95,35 @@ public class InventoryUI : MonoBehaviour
     private void ToggleInventory()
     {
         isOpen = !isOpen;
-
         inventoryPanel.SetActive(isOpen);
 
         if (isOpen)
         {
             Refresh();
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+
+            if (playerController != null)
+            {
+                playerController.ControlEnabled = false;
+                playerController.SetCursorLocked(false);
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
         }
         else
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            if (playerController != null)
+            {
+                playerController.ControlEnabled = true;
+                playerController.SetCursorLocked(true);
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
         }
     }
 }
